@@ -4,6 +4,7 @@ import { assets } from "@/assets";
 import Container from "@/components/layout/Container";
 import NewsLetterBox from "@/components/NewsLetterBox";
 import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/animations";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const PILLARS = [
   {
@@ -27,6 +28,10 @@ const PILLARS = [
 ];
 
 function About() {
+  useDocumentMeta({
+    title: "About Us",
+    description: "Learn about Runway Era's mission to curate contemporary fashion and timeless essentials.",
+  });
   return (
     <div className="border-t border-border bg-background">
       {/* Editorial Intro */}

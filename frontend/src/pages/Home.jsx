@@ -8,10 +8,41 @@ import ShopByCategory from "@/components/ShopByCategory";
 import BrandStory from "@/components/BrandStory";
 import OurPolicy from "@/components/OurPolicy";
 import NewsLetterBox from "@/components/NewsLetterBox";
+import JsonLd from "@/components/common/JsonLd";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Runway Era",
+      url: "https://runwayera.vercel.app/",
+      logo: "https://runwayera.vercel.app/shirtlogo.png",
+      email: "lokeshverma.tech@gmail.com",
+    },
+    {
+      "@type": "WebSite",
+      name: "Runway Era",
+      url: "https://runwayera.vercel.app/",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://runwayera.vercel.app/collection?q={search_term_string}",
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
 
 function Home() {
+  useDocumentMeta({
+    description:
+      "Shop Runway Era for contemporary fashion, timeless essentials, and curated apparel across women, men, and kids.",
+  });
+
   return (
     <div>
+      <JsonLd data={SITE_JSON_LD} id="runway-era-site-jsonld" />
       <Hero />
       <EditorialMarquee />
       <FeaturedCollections />

@@ -13,9 +13,12 @@ import Button from "@/components/ui/Button";
 import Spinner from "@/components/ui/Spinner";
 import CartTotal from "@/components/CartTotal";
 import { formatMoney } from "@/utils/productUtils";
+import { optimizeCloudinaryUrl } from "@/utils/imageUtils";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { EASE_EDITORIAL } from "@/components/animations/motionPresets";
 
 function Cart() {
+  useDocumentMeta({ title: "Shopping Bag", noIndex: true });
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -154,8 +157,10 @@ function Cart() {
                       >
                         {info.image ? (
                           <img
-                            src={info.image}
+                            src={optimizeCloudinaryUrl(info.image, { width: 220 })}
                             alt={info.name}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover object-top"
                           />
                         ) : (

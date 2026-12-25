@@ -9,6 +9,7 @@ import Badge from "@/components/ui/Badge";
 import Skeleton from "@/components/ui/Skeleton";
 import { notify } from "@/components/ui/Toast";
 import { formatMoney } from "@/utils/productUtils";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const STATUS_BADGE_MAP = {
   "Order Placed": "default",
@@ -18,6 +19,7 @@ const STATUS_BADGE_MAP = {
 };
 
 function Orders() {
+  useDocumentMeta({ title: "My Orders", noIndex: true });
   const currency = useSelector((state) => state.currency?.currency ?? "$");
   const token = useSelector((state) => state.auth.token);
   const { products, loading: productsLoading } = useSelector((state) => state.products || { products: [] });

@@ -354,6 +354,8 @@ function Hero() {
                   src={chapter.focal.src}
                   alt={chapter.focal.alt}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   initial={{ opacity: 0.2, scale: 1.05 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.2 }}

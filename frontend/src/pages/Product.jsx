@@ -22,6 +22,9 @@ import { addToCartAsync, updateCartAsync } from "@/features/cart/cartSlice";
 import { fetchProductById } from "@/features/collections/collectionSlice";
 import { addRecentlyViewedId, getRecentlyViewedIds } from "@/lib/recentlyViewed";
 import { formatMoney, isProductNew } from "@/utils/productUtils";
+import { optimizeCloudinaryUrl } from "@/utils/imageUtils";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import JsonLd from "@/components/common/JsonLd";
 import { EASE_EDITORIAL } from "@/components/animations/motionPresets";
 import { cn } from "@/lib/utils";
 
@@ -103,6 +106,52 @@ function Product() {
 
   const images = Array.isArray(product?.image) ? product.image.filter(Boolean) : [];
   const currentImage = images[activeImageIndex] || images[0] || "";
+
+  useDocumentMeta({
+    title: product?.name || "Product",
+    description:
+      product?.description ||
+      "View sizing, photography, and details for this Runway Era piece.",
+    image: currentImage ? optimizeCloudinaryUrl(currentImage, { width: 1200 }) : undefined,
+    type: "product",
+  });
+
+  const productJsonLd = useMemo(() => {
+    if (!product) return null;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      description: product.description,
+      image: images.map((url) => optimizeCloudinaryUrl(url, { width: 1200 })),
+      sku: product._id,
+      category: product.category,
+      brand: {
+        "@type": "Brand",
+        name: "Runway Era",
+      },
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "USD",
+        price: Number(product.price),
+        availability: "https://schema.org/InStock",
+        url: typeof window !== "undefined" ? window.location.href : "",
+      },
+    };
+  }, [product, images]);
+
+  useEffect(() => {
+    if (!lightboxOpen || images.length <= 1) return undefined;
+    const onKey = (e) => {
+      if (e.key === "ArrowLeft") {
+        setActiveImageIndex((prev) => (prev - 1 + images.length) % images.length);
+      } else if (e.key === "ArrowRight") {
+        setActiveImageIndex((prev) => (prev + 1) % images.length);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lightboxOpen, images.length]);
 
   const recentlyViewedProducts = useMemo(() => {
     return recentIds
@@ -205,6 +254,7 @@ function Product() {
 
   return (
     <div className="border-t border-border bg-background">
+      {productJsonLd && <JsonLd data={productJsonLd} id="product-jsonld" />}
       <Container className="py-8 sm:py-12">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-foreground-subtle">
@@ -251,9 +301,10 @@ function Product() {
                     )}
                   >
                     <img
-                      src={img}
+                      src={optimizeCloudinaryUrl(img, { width: 200 })}
                       alt={`${product.name} thumbnail ${index + 1}`}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top"
                     />
                   </button>
@@ -267,8 +318,9 @@ function Product() {
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentImage}
-                      src={currentImage}
+                      src={optimizeCloudinaryUrl(currentImage, { width: 1100 })}
                       alt={product.name}
+                      decoding="async"
                       initial={{ opacity: 0.25 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0.25 }}
@@ -471,8 +523,9 @@ function Product() {
         <div className="relative flex items-center justify-center bg-surface-muted rounded-[2px] overflow-hidden">
           {currentImage && (
             <img
-              src={currentImage}
+              src={optimizeCloudinaryUrl(currentImage, { width: 1400 })}
               alt={product.name}
+              decoding="async"
               className="max-h-[75vh] w-auto object-contain"
             />
           )}

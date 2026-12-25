@@ -3,8 +3,13 @@ import { assets } from "@/assets";
 import Container from "@/components/layout/Container";
 import NewsLetterBox from "@/components/NewsLetterBox";
 import { FadeIn, ImageReveal } from "@/components/animations";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 function Contact() {
+  useDocumentMeta({
+    title: "Contact",
+    description: "Get in touch with Runway Era for order support, sizing questions, or inquiries.",
+  });
   return (
     <div className="border-t border-border bg-background">
       {/* Header */}

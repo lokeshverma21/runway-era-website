@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Eye } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Badge from "@/components/ui/Badge";
+import { optimizeCloudinaryUrl } from "@/utils/imageUtils";
 
 /**
  * Reusable Runway Era ProductCard built on actual backend product data.
@@ -62,9 +63,10 @@ export function ProductCard({
         >
           {productImage ? (
             <img
-              src={productImage}
+              src={optimizeCloudinaryUrl(productImage, { width: 640 })}
               alt={productName || "Product image"}
               loading="lazy"
+              decoding="async"
               className={cn(
                 "h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]",
                 outOfStock && "opacity-70"

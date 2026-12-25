@@ -68,6 +68,16 @@ export const errorHandler = (err, req, res, next) => {
         });
     }
 
+    if (err?.statusCode === 403 || err?.message === "Not allowed by CORS") {
+        return res.status(403).json({
+            statusCode: 403,
+            data: null,
+            success: false,
+            message: "Origin not allowed",
+            errors: []
+        });
+    }
+
     if (process.env.NODE_ENV !== "production") {
         console.error(err);
     } else {

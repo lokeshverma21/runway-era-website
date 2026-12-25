@@ -10,6 +10,7 @@ import Button from "@/components/ui/Button";
 import { setSearchQuery } from "@/features/collections/searchSlice";
 import { EASE_EDITORIAL } from "@/components/animations/motionPresets";
 import { getProductTime, isProductNew } from "@/utils/productUtils";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES = ["Women", "Men", "Kids"];
@@ -196,6 +197,11 @@ function Collection() {
       : selectedTypes.length === 1 && selectedCategories.length === 0
         ? selectedTypes[0]
         : "All Collections";
+
+  useDocumentMeta({
+    title: headingTitle,
+    description: `Browse ${headingTitle.toLowerCase()} at Runway Era. Filter by category, style type, size, and price.`,
+  });
 
   const filterPanelContent = (
     <div className="flex flex-col gap-7">

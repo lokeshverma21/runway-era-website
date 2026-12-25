@@ -7,6 +7,7 @@ import { setSearchQuery, toggleSearch } from "@/features/collections/searchSlice
 import Container from "@/components/layout/Container";
 import { EASE_EDITORIAL } from "@/components/animations/motionPresets";
 import { formatMoney } from "@/utils/productUtils";
+import { optimizeCloudinaryUrl } from "@/utils/imageUtils";
 
 function SearchBar() {
   const dispatch = useDispatch();
@@ -188,9 +189,10 @@ function SearchBar() {
                           <div className="h-16 w-12 shrink-0 overflow-hidden bg-surface-muted">
                             {product.image?.[0] ? (
                               <img
-                                src={product.image[0]}
+                                src={optimizeCloudinaryUrl(product.image[0], { width: 160 })}
                                 alt={product.name}
                                 loading="lazy"
+                                decoding="async"
                                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                               />
                             ) : (

@@ -1,6 +1,11 @@
 import Container from "@/components/layout/Container";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 function Terms() {
+  useDocumentMeta({
+    title: "Terms & Conditions",
+    description: "Terms and conditions governing use of the Runway Era storefront.",
+  });
   return (
     <div className="border-t border-border bg-background">
       <div className="border-b border-border bg-surface py-12 sm:py-16">

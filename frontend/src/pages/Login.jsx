@@ -9,8 +9,10 @@ import Container from "@/components/layout/Container";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import { notify } from "@/components/ui/Toast";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 function Login() {
+  useDocumentMeta({ title: "Sign In", noIndex: true });
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userToken = useSelector((state) => state.auth.token);

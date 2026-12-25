@@ -1,6 +1,11 @@
 import Container from "@/components/layout/Container";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 function PrivacyPolicy() {
+  useDocumentMeta({
+    title: "Privacy Policy",
+    description: "Read how Runway Era collects, uses, and protects your personal information.",
+  });
   return (
     <div className="border-t border-border bg-background">
       <div className="border-b border-border bg-surface py-12 sm:py-16">

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /cart
+Disallow: /place-order
+Disallow: /orders
+Disallow: /verify
+Disallow: /login
+
+Sitemap: https://runwayera.vercel.app/sitemap.xml
