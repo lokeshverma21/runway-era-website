@@ -16,20 +16,15 @@ function Login({ setToken }) {
             }
 
             const response = await axios.post(`${backendUrl}/users/admin`, { email, password });
-            console.log(response.data.data);
 
             if (response.data.success) {
                 setToken(response.data.data);
                 toast.success('Login successful');
             } else {
-                toast.error(response.data.message);  // ✅ Corrected error handling
+                toast.error(response.data.message);
             }
         } catch (error) {
-            if (error.response) {
-                toast.error(error.response.data.message);
-            } else {
-                toast.error(error.message);
-            }
+            toast.error(error.response?.data?.message || error.message || "Login failed");
         }
     }
 

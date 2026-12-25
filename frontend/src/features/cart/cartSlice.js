@@ -94,20 +94,29 @@ const initialState = {
     error: null,
 };
 
+const computeTotals = (items = []) => {
+    const safeItems = Array.isArray(items) ? items.filter((item) => item && item.productId) : [];
+    return {
+        cartItems: safeItems,
+        totalQuantity: safeItems.reduce((total, item) => total + (Number(item.quantity) || 0), 0),
+        totalPrice: safeItems.reduce(
+            (total, item) => total + (Number(item.quantity) || 0) * (Number(item.productId?.price) || 0),
+            0
+        ),
+    };
+};
+
 const cartSlice = createSlice({
     name: "cart",
     initialState,
     reducers: {
         removeFromCart: (state, action) => {
             const { itemId, size } = action.payload;
-            state.cartItems = state.cartItems.filter(
-                (item) => !(item.productId._id === itemId && item.size === size)
-            );
-            state.totalQuantity = state.cartItems.reduce((total, item) => total + item.quantity, 0);
-            state.totalPrice = state.cartItems.reduce(
-                (total, item) => total + item.quantity * (item.productId?.price || 0),
-                0
-            );
+            const filtered = state.cartItems.filter((item) => {
+                const productId = typeof item.productId === "object" ? item.productId?._id : item.productId;
+                return !(productId === itemId && item.size === size);
+            });
+            Object.assign(state, computeTotals(filtered));
         },
         clearCart: (state) => {
             state.cartItems = [];
@@ -123,12 +132,7 @@ const cartSlice = createSlice({
             })
             .addCase(addToCartAsync.fulfilled, (state, action) => {
                 state.loading = false;
-                state.cartItems = action.payload.items || [];  // Ensure items are properly set
-                state.totalQuantity = state.cartItems.reduce((total, item) => total + item.quantity, 0);
-                state.totalPrice = state.cartItems.reduce(
-                    (total, item) => total + item.quantity * (item.productId?.price || 0),
-                    0
-                );
+                Object.assign(state, computeTotals(action.payload?.items));
             })
             .addCase(addToCartAsync.rejected, (state, action) => {
                 state.loading = false;
@@ -140,12 +144,7 @@ const cartSlice = createSlice({
             })
             .addCase(updateCartAsync.fulfilled, (state, action) => {
                 state.loading = false;
-                state.cartItems = action.payload.items;
-                state.totalQuantity = state.cartItems.reduce((total, item) => total + item.quantity, 0);
-                state.totalPrice = state.cartItems.reduce(
-                    (total, item) => total + item.quantity * (item.productId?.price || 0),
-                    0
-                );
+                Object.assign(state, computeTotals(action.payload?.items));
             })
             .addCase(updateCartAsync.rejected, (state, action) => {
                 state.loading = false;
@@ -157,12 +156,7 @@ const cartSlice = createSlice({
             })
             .addCase(fetchCartAsync.fulfilled, (state, action) => {
                 state.loading = false;
-                state.cartItems = action.payload.items;
-                state.totalQuantity = state.cartItems.reduce((total, item) => total + item.quantity, 0);
-                state.totalPrice = state.cartItems.reduce(
-                    (total, item) => total + item.quantity * (item.productId?.price || 0),
-                    0
-                );
+                Object.assign(state, computeTotals(action.payload?.items));
             })
             .addCase(fetchCartAsync.rejected, (state, action) => {
                 state.loading = false;
@@ -174,12 +168,7 @@ const cartSlice = createSlice({
             })
             .addCase(removeFromCartAsync.fulfilled, (state, action) => {
                 state.loading = false;
-                state.cartItems = action.payload.items; // Use updated cart from backend
-                state.totalQuantity = state.cartItems.reduce((total, item) => total + item.quantity, 0);
-                state.totalPrice = state.cartItems.reduce(
-                    (total, item) => total + item.quantity * (item.productId?.price || 0),
-                    0
-                );
+                Object.assign(state, computeTotals(action.payload?.items));
             })
             .addCase(removeFromCartAsync.rejected, (state, action) => {
                 state.loading = false;

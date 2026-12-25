@@ -93,46 +93,38 @@ const Dashboard = () => {
       setError(null);
       
       const response = await axios.get(`${backendUrl}/dashboard`, {
-        headers: { token }
+        headers: { Authorization: `Bearer ${token}` }
       });
 
       if (response.data.success) {
         const data = response.data;
         
-        // Update stats
+        // Update stats (no fabricated percentage deltas)
         const newStats = [
           { 
             label: 'Total Revenue', 
-            value: `${currency}${data.stats.totalRevenue.toLocaleString()}`, 
-            change: '+12.5%', 
-            trend: 'up',
+            value: `${currency}${Number(data.stats.totalRevenue || 0).toLocaleString()}`, 
             icon: DollarSign,
             color: 'text-green-600',
             bgColor: 'bg-green-50'
           },
           { 
             label: 'Total Orders', 
-            value: data.stats.totalOrders.toLocaleString(), 
-            change: '+8.2%', 
-            trend: 'up',
+            value: Number(data.stats.totalOrders || 0).toLocaleString(), 
             icon: ShoppingBag,
             color: 'text-blue-600',
             bgColor: 'bg-blue-50'
           },
           { 
             label: 'Customers', 
-            value: data.stats.totalUsers.toLocaleString(), 
-            change: '+5.4%', 
-            trend: 'up',
+            value: Number(data.stats.totalUsers || 0).toLocaleString(), 
             icon: Users,
             color: 'text-purple-600',
             bgColor: 'bg-purple-50'
           },
           { 
             label: 'Products', 
-            value: data.stats.totalProducts.toLocaleString(), 
-            change: '+2.1%', 
-            trend: 'up',
+            value: Number(data.stats.totalProducts || 0).toLocaleString(), 
             icon: Package,
             color: 'text-orange-600',
             bgColor: 'bg-orange-50'
@@ -140,47 +132,34 @@ const Dashboard = () => {
         ];
         setStats(newStats);
 
-        // Update sales data
-        if (data.salesData && data.salesData.length > 0) {
-          const monthsMap = new Map(data.salesData.map((item) => [item.month, item.total]));
-          const updatedSalesData = [
-            { month: 'Jan', sales: monthsMap.get('Jan') || 0, orders: Math.floor((monthsMap.get('Jan') || 0) / 50) },
-            { month: 'Feb', sales: monthsMap.get('Feb') || 0, orders: Math.floor((monthsMap.get('Feb') || 0) / 50) },
-            { month: 'Mar', sales: monthsMap.get('Mar') || 0, orders: Math.floor((monthsMap.get('Mar') || 0) / 50) },
-            { month: 'Apr', sales: monthsMap.get('Apr') || 0, orders: Math.floor((monthsMap.get('Apr') || 0) / 50) },
-            { month: 'May', sales: monthsMap.get('May') || 0, orders: Math.floor((monthsMap.get('May') || 0) / 50) },
-            { month: 'Jun', sales: monthsMap.get('Jun') || 0, orders: Math.floor((monthsMap.get('Jun') || 0) / 50) },
-            { month: 'Jul', sales: monthsMap.get('Jul') || 0, orders: Math.floor((monthsMap.get('Jul') || 0) / 50) },
-            { month: 'Aug', sales: monthsMap.get('Aug') || 0, orders: Math.floor((monthsMap.get('Aug') || 0) / 50) },
-            { month: 'Sep', sales: monthsMap.get('Sep') || 0, orders: Math.floor((monthsMap.get('Sep') || 0) / 50) },
-            { month: 'Oct', sales: monthsMap.get('Oct') || 0, orders: Math.floor((monthsMap.get('Oct') || 0) / 50) },
-            { month: 'Nov', sales: monthsMap.get('Nov') || 0, orders: Math.floor((monthsMap.get('Nov') || 0) / 50) },
-            { month: 'Dec', sales: monthsMap.get('Dec') || 0, orders: Math.floor((monthsMap.get('Dec') || 0) / 50) },
-          ];
+        // Update sales data using real revenue and real order counts
+        if (Array.isArray(data.salesData) && data.salesData.length > 0) {
+          const updatedSalesData = data.salesData.map((item) => ({
+            month: item.year ? `${item.month} ${item.year}` : item.month,
+            sales: Number(item.total || 0),
+            orders: Number(item.orders || 0),
+          }));
           setSalesData(updatedSalesData);
+        } else {
+          setSalesData([]);
         }
 
         // Update category data
-        if (data.categoryData && data.categoryData.length > 0) {
+        if (Array.isArray(data.categoryData) && data.categoryData.length > 0) {
           const colors = ['#000000', '#4b5563', '#9ca3af', '#d1d5db', '#f3f4f6'];
           const totalSales = data.categoryData.reduce((sum, cat) => sum + cat.sales, 0);
           const formattedCategoryData = data.categoryData.map((cat, index) => ({
             name: cat.category,
-            value: Math.round((cat.sales / totalSales) * 100),
+            value: totalSales > 0 ? Math.round((cat.sales / totalSales) * 100) : 0,
             color: colors[index % colors.length]
           }));
           setCategoryData(formattedCategoryData);
+        } else {
+          setCategoryData([]);
         }
 
-        // Mock recent orders (you can fetch this from another endpoint if available)
-        // setRecentOrders([
-        //   { id: '#ORD-2024-001', customer: 'Emma Watson', date: '2024-01-15', amount: '₹285', status: 'Delivered' },
-        //   { id: '#ORD-2024-002', customer: 'Michael Chen', date: '2024-01-15', amount: '₹142', status: 'Processing' },
-        //   { id: '#ORD-2024-003', customer: 'Sarah Johnson', date: '2024-01-14', amount: '₹523', status: 'Shipped' },
-        //   { id: '#ORD-2024-004', customer: 'David Brown', date: '2024-01-14', amount: '₹89', status: 'Pending' },
-        // ]);
-        setTopProducts(data.topProducts);
-        setRecentOrders(data.recentOrders);
+        setTopProducts(data.topProducts || []);
+        setRecentOrders(data.recentOrders || []);
 
       } else {
         setError(response.data.message || 'Failed to fetch dashboard data');
@@ -200,9 +179,9 @@ const Dashboard = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'Delivered': return 'text-green-600 bg-green-50';
-      case 'Processing': return 'text-blue-600 bg-blue-50';
+      case 'Order Placed': return 'text-blue-600 bg-blue-50';
       case 'Shipped': return 'text-purple-600 bg-purple-50';
-      case 'Pending': return 'text-orange-600 bg-orange-50';
+      case 'Cancelled': return 'text-red-600 bg-red-50';
       default: return 'text-gray-600 bg-gray-50';
     }
   };
@@ -276,14 +255,16 @@ const Dashboard = () => {
                 <div className={`p-3 rounded-lg ${stat.bgColor}`}>
                   <Icon className={`w-5 h-5 ${stat.color}`} />
                 </div>
-                <div className={`flex items-center gap-1 text-sm font-medium ${
-                  stat.trend === 'up' ? 'text-green-600' : 
-                  stat.trend === 'down' ? 'text-red-600' : 
-                  'text-gray-500'
-                }`}>
-                  {getTrendIcon(stat.trend)}
-                  <span>{stat.change}</span>
-                </div>
+                {stat.change && (
+                  <div className={`flex items-center gap-1 text-sm font-medium ${
+                    stat.trend === 'up' ? 'text-green-600' : 
+                    stat.trend === 'down' ? 'text-red-600' : 
+                    'text-gray-500'
+                  }`}>
+                    {getTrendIcon(stat.trend)}
+                    <span>{stat.change}</span>
+                  </div>
+                )}
               </div>
               <h3 className="text-2xl font-semibold text-gray-900">{stat.value}</h3>
               <p className="text-sm text-gray-500 mt-1">{stat.label}</p>

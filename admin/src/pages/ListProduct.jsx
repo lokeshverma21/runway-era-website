@@ -472,7 +472,7 @@ function ListProduct() {
             const response = await axios.post(
                 backendUrl + "/products/remove",
                 { id: itemToDelete },
-                { headers: { token } }
+                { headers: { Authorization: `Bearer ${token}` } }
             );
 
             if (response.data.success) {

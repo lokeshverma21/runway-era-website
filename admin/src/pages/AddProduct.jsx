@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { assets } from '../assets/paths';
 import axios from "axios";
-import {backendUrl} from "../App.jsx"
+import { backendUrl } from "../App.jsx"
 import { useOutletContext } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 function AddProduct() {
 
-    const {token} = useOutletContext();
+    const { token } = useOutletContext();
 
     const [image1, setImage1] = useState(false)
     const [image2, setImage2] = useState(false)
@@ -22,52 +22,73 @@ function AddProduct() {
     const [bestseller, setBestseller] = useState(false)
     const [sizes, setSizes] = useState([]);
 
+    const preview1 = useMemo(() => (image1 ? URL.createObjectURL(image1) : null), [image1]);
+    const preview2 = useMemo(() => (image2 ? URL.createObjectURL(image2) : null), [image2]);
+    const preview3 = useMemo(() => (image3 ? URL.createObjectURL(image3) : null), [image3]);
+    const preview4 = useMemo(() => (image4 ? URL.createObjectURL(image4) : null), [image4]);
 
-    const onSubmitHandler = async(e) => {
+    useEffect(() => () => { if (preview1) URL.revokeObjectURL(preview1); }, [preview1]);
+    useEffect(() => () => { if (preview2) URL.revokeObjectURL(preview2); }, [preview2]);
+    useEffect(() => () => { if (preview3) URL.revokeObjectURL(preview3); }, [preview3]);
+    useEffect(() => () => { if (preview4) URL.revokeObjectURL(preview4); }, [preview4]);
+
+    const resetForm = () => {
+        setName('')
+        setDescription('')
+        setPrice('')
+        setCategory("Men")
+        setSubCategory("Topwear")
+        setBestseller(false)
+        setSizes([])
+        setImage1(false)
+        setImage2(false)
+        setImage3(false)
+        setImage4(false)
+    };
+
+    const onSubmitHandler = async (e) => {
         e.preventDefault();
 
-        // console.log(token)
+        if (!image1 && !image2 && !image3 && !image4) {
+            toast.error("Please upload at least one product image.");
+            return;
+        }
+
+        if (sizes.length === 0) {
+            toast.error("Please select at least one product size.");
+            return;
+        }
 
         try {
             const formData = new FormData()
 
-            formData.append("name",name)
-            formData.append("description",description)
-            formData.append("price",price)
-            formData.append("category",category)
-            formData.append("subCategory",subCategory)
-            formData.append("bestseller",bestseller)
-            formData.append("sizes",JSON.stringify(sizes))
+            formData.append("name", name)
+            formData.append("description", description)
+            formData.append("price", price)
+            formData.append("category", category)
+            formData.append("subCategory", subCategory)
+            formData.append("bestseller", bestseller)
+            formData.append("sizes", JSON.stringify(sizes))
 
-            image1 && formData.append("image1",image1)
-            image2 && formData.append("image2",image2)
-            image3 && formData.append("image3",image3)
-            image4 && formData.append("image4",image4)
+            image1 && formData.append("image1", image1)
+            image2 && formData.append("image2", image2)
+            image3 && formData.append("image3", image3)
+            image4 && formData.append("image4", image4)
 
-
-            const response = await axios.post(backendUrl+ "/products/add", formData,{headers:{token}}
+            const response = await axios.post(
+                backendUrl + "/products/add",
+                formData,
+                { headers: { Authorization: `Bearer ${token}` } }
             )
 
-            // console.log(response.data)
             if (response.data.success) {
                 toast.success(response.data.message)
-
-                setName('')
-                setDescription('')
-                setPrice('')
-                setImage1(false)
-                setImage2(false)
-                setImage3(false)
-                setImage4(false)
-            }else {
-                toast.error(error.response.message);
+                resetForm();
+            } else {
+                toast.error(response.data?.message || "Failed to add product.");
             }
         } catch (error) {
-            if (error.response) {
-                 toast.error(error.response.data.message);
-            } else {
-                toast.error(error.message);
-            }
+            toast.error(error.response?.data?.message || error.message || "Failed to add product.");
         }
     }
 
@@ -79,20 +100,20 @@ function AddProduct() {
 
             <div className='flex gap-2'>
                 <label htmlFor="image1" className='cursor-pointer'>
-                    <img className='w-20' src={!image1 ? assets.uploadIcon : URL.createObjectURL(image1)} alt="upload image" />
-                    <input onChange={(e) => setImage1(e.target.files[0])} type="file" id='image1' hidden/>
+                    <img className='w-20' src={preview1 || assets.uploadIcon} alt="upload image" />
+                    <input onChange={(e) => setImage1(e.target.files[0] || false)} type="file" accept="image/*" id='image1' hidden/>
                 </label>
                 <label htmlFor="image2" className='cursor-pointer'>
-                    <img className='w-20' src={!image2 ? assets.uploadIcon : URL.createObjectURL(image2)} alt="upload image" />
-                    <input onChange={(e) => setImage2(e.target.files[0])} type="file" id='image2' hidden/>
+                    <img className='w-20' src={preview2 || assets.uploadIcon} alt="upload image" />
+                    <input onChange={(e) => setImage2(e.target.files[0] || false)} type="file" accept="image/*" id='image2' hidden/>
                 </label>
                 <label htmlFor="image3" className='cursor-pointer'>
-                    <img className='w-20' src={!image3 ? assets.uploadIcon : URL.createObjectURL(image3)} alt="upload image" />
-                    <input onChange={(e) => setImage3(e.target.files[0])} type="file" id='image3' hidden/>
+                    <img className='w-20' src={preview3 || assets.uploadIcon} alt="upload image" />
+                    <input onChange={(e) => setImage3(e.target.files[0] || false)} type="file" accept="image/*" id='image3' hidden/>
                 </label>
                 <label htmlFor="image4" className='cursor-pointer'>
-                    <img className='w-20' src={!image4 ? assets.uploadIcon : URL.createObjectURL(image4)} alt="upload image" />
-                    <input onChange={(e) => setImage4(e.target.files[0])} type="file" id='image4' hidden/>
+                    <img className='w-20' src={preview4 || assets.uploadIcon} alt="upload image" />
+                    <input onChange={(e) => setImage4(e.target.files[0] || false)} type="file" accept="image/*" id='image4' hidden/>
                 </label>
             </div>
         </div>
@@ -111,7 +132,7 @@ function AddProduct() {
         <div className='flex flex-col sm:flex-row gap-2 w-full sm:gap-8'>
             <div>
                 <p>Product category</p>
-                <select onChange={(e) => setCategory(e.target.value)} className='border border-gray-300 rounded-xs bg-white px-3 py-2 w-full'>
+                <select value={category} onChange={(e) => setCategory(e.target.value)} className='border border-gray-300 rounded-xs bg-white px-3 py-2 w-full'>
                     <option value="Men">Men</option>
                     <option value="Women">Women</option>
                     <option value="Kids">Kids</option>
@@ -120,7 +141,7 @@ function AddProduct() {
 
             <div>
                 <p>Sub category</p>
-                <select onChange={(e) => setSubCategory(e.target.value)} className='border border-gray-300 rounded-xs bg-white px-3 py-2 w-full'>
+                <select value={subCategory} onChange={(e) => setSubCategory(e.target.value)} className='border border-gray-300 rounded-xs bg-white px-3 py-2 w-full'>
                     <option value="Topwear">Topwear</option>
                     <option value="Bottomwear">Bottomwear</option>
                     <option value="Winterwear">Winterwear</option>
@@ -129,7 +150,7 @@ function AddProduct() {
 
             <div>
                 <p>Product price</p>
-                <input type="number" onChange={(e) => setPrice(e.target.value)} value={price} placeholder='100' className='w-full sm:w-[120px] border border-gray-300 rounded-xs bg-white px-3 py-2'/>
+                <input type="number" min="0.01" step="0.01" required onChange={(e) => setPrice(e.target.value)} value={price} placeholder='100' className='w-full sm:w-[120px] border border-gray-300 rounded-xs bg-white px-3 py-2'/>
             </div>
         </div>
 

@@ -1,21 +1,22 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import helmet from "helmet";
 import { notFound, errorHandler } from "./middlewares/error.middleware.js"; // Import middleware
 
 const app = express();
+
+app.use(helmet());
 
 const allowedOrigins = process.env.CORS_ORIGIN?.split(",").map(origin => origin.trim()) || [];
 
 app.use(
     cors({
         origin: function (origin, callback) {
-            console.log("Request Origin:", origin); // Debugging
-
             if (!origin || allowedOrigins.includes(origin)) {
                 callback(null, true);
             } else {
-                callback(new Error(`Not allowed by CORS: ${origin}`));
+                callback(new Error("Not allowed by CORS"));
             }
         },
         credentials: true,

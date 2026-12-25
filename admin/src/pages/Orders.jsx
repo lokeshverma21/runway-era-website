@@ -337,25 +337,19 @@ const Orders = () => {
   const fetchOrders = async () => {
     if (!token) {
       toast.error("Authentication token missing");
-      setLoading(false);
       return;
     }
-    setLoading(true);
     try {
       const response = await axios.get(`${backendUrl}/orders/list`, {
-        headers: { token },
+        headers: { Authorization: `Bearer ${token}` },
       });
       if (response.data.success) {
-        console.log("first",response.data.data)
-        setOrders(response.data.data);
+        setOrders(response.data.data || []);
       } else {
         toast.error(response.data.message || "Failed to fetch orders");
       }
     } catch (error) {
-      console.error("Error fetching orders:", error);
       toast.error(error.response?.data?.message || "Failed to fetch orders");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -363,14 +357,12 @@ const Orders = () => {
   const fetchProductList = async () => {
     try {
       const response = await axios.get(`${backendUrl}/products/list`);
-      console.log(response.data.data)
       if (response.data.success) {
-        setProductList(response.data.data);
+        setProductList(response.data.data || []);
       } else {
         toast.error(response.data.message || "Failed to fetch product list");
       }
     } catch (error) {
-      console.error("Error fetching product list:", error);
       toast.error(error.message || "Failed to fetch product list");
     }
   };
@@ -382,7 +374,7 @@ const Orders = () => {
       const response = await axios.post(
         `${backendUrl}/orders/status`,
         { orderId, status: newStatus },
-        { headers: { token } }
+        { headers: { Authorization: `Bearer ${token}` } }
       );
       if (response.data.success) {
         toast.success(response.data.message);
@@ -391,7 +383,6 @@ const Orders = () => {
         toast.error(response.data.message || "Failed to update order status");
       }
     } catch (error) {
-      console.error("Error updating order status:", error);
       toast.error(
         error.response?.data?.message || "Failed to update order status"
       );
@@ -399,14 +390,14 @@ const Orders = () => {
   };
 
   // ✅ Initial Fetch
-useEffect(() => {
-  const fetchAll = async () => {
-    setLoading(true);
-    await Promise.all([fetchOrders(), fetchProductList()]);
-    setLoading(false);
-  };
-  fetchAll();
-}, [token]);
+  useEffect(() => {
+    const fetchAll = async () => {
+      setLoading(true);
+      await Promise.all([fetchOrders(), fetchProductList()]);
+      setLoading(false);
+    };
+    fetchAll();
+  }, [token]);
 
 
   return (
@@ -437,15 +428,29 @@ useEffect(() => {
                 <div>
                   <p className="font-semibold text-gray-800 mb-2">Items:</p>
                   {order.items.map((item, idx) => {
+                    const populatedProduct =
+                      typeof item.productId === "object" && item.productId !== null
+                        ? item.productId
+                        : null;
+                    const lookupId = populatedProduct
+                      ? populatedProduct._id
+                      : item.productId;
                     const product = productList.find(
-                      (p) => p._id === item.productId
+                      (p) => p._id === lookupId
                     );
-                    const price = product ? product.price : "N/A";
+                    const itemName =
+                      item.name ||
+                      populatedProduct?.name ||
+                      product?.name ||
+                      "Unknown Product";
+                    const price =
+                      item.price ??
+                      populatedProduct?.price ??
+                      product?.price ??
+                      "N/A";
                     return (
-                      <p key={idx} className="py-0.5 text-gray-600">
-                        <span className="font-medium">
-                          {product?.name || "Unknown Product"}
-                        </span>{" "}
+                      <p key={item._id || idx} className="py-0.5 text-gray-600">
+                        <span className="font-medium">{itemName}</span>{" "}
                         x {item.quantity}{" "}
                         {item.size && (
                           <span className="text-xs">({item.size})</span>
@@ -476,7 +481,7 @@ useEffect(() => {
                 <div className="space-y-1">
                   <p>
                     <span className="font-medium">Total Items:</span>{" "}
-                    {order.items.length}
+                    {order.items.reduce((sum, item) => sum + (item.quantity || 0), 0)}
                   </p>
                   <p>
                     <span className="font-medium">Method:</span>{" "}
@@ -486,12 +491,14 @@ useEffect(() => {
                     <span className="font-medium">Payment:</span>{" "}
                     <span
                       className={
-                        order.payment.status
+                        order.payment === true || order.payment?.status === true
                           ? "text-green-600"
                           : "text-red-600"
                       }
                     >
-                      {order.payment.status ? "Done" : "Pending"}
+                      {order.payment === true || order.payment?.status === true
+                        ? "Done"
+                        : "Pending"}
                     </span>
                   </p>
                   <p>

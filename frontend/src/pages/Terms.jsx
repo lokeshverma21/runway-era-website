@@ -1,59 +1,117 @@
-import React from 'react'
+import Container from "@/components/layout/Container";
 
 function Terms() {
   return (
-    <div className='border-t'>
-        <h1 className='text-center font-bold text-3xl my-2'>Terms & Conditions</h1>
-        <p className='my-2 text-center md:text-start'>Effective Date: 21 Feb 2025</p>
+    <div className="border-t border-border bg-background">
+      <div className="border-b border-border bg-surface py-12 sm:py-16">
+        <Container size="narrow">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+            Legal
+          </p>
+          <h1 className="font-display mt-2 text-3xl sm:text-5xl text-foreground">
+            Terms &amp; Conditions
+          </h1>
+          <p className="mt-3 text-xs uppercase tracking-[0.1em] text-foreground-subtle">
+            Effective Date: 21 Feb 2025
+          </p>
+        </Container>
+      </div>
 
-        <p>By accessing RunwayEra ("Website"), you agree to these Terms & Conditions. If you do not agree, please do not use this site.</p>
+      <Container size="narrow" className="py-12 sm:py-16 text-sm sm:text-base leading-relaxed text-foreground-muted space-y-8">
+        <p>
+          By accessing RunwayEra (&ldquo;Website&rdquo;), you agree to these Terms &amp; Conditions.
+          If you do not agree, please do not use this site.
+        </p>
 
-        <h3 className='font-semibold mb-2'>1. Use of the Website</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>This website is for personal, non-commercial use.</li>
-            <li className='ml-4'>You must be at least 13 years old to use this site.</li>
-            <li className='ml-4'>We reserve the right to modify or discontinue any part of the website without notice.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            1. Use of the Website
+          </h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>This website is for personal, non-commercial use.</li>
+            <li>You must be at least 13 years old to use this site.</li>
+            <li>We reserve the right to modify or discontinue any part of the website without notice.</li>
+          </ul>
+        </section>
 
-        <h3 className='font-semibold mb-2'>2. Orders & Payments</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>While you can place orders, payments are optional since this is a personal learning project.</li>
-            <li className='ml-4'>We do not guarantee product availability or shipping as this project is for educational purposes.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            2. Orders &amp; Payments
+          </h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>While you can place orders, payments are optional since this is a personal learning project.</li>
+            <li>We do not guarantee product availability or shipping as this project is for educational purposes.</li>
+          </ul>
+        </section>
 
-        <h3 className='font-semibold mb-2'>3. Intellectual Property</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>All content, including logos, images, and text, is owned by RunwayEra and may not be used without permission.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            3. Intellectual Property
+          </h2>
+          <p>
+            All content, including logos, images, and text, is owned by RunwayEra and may not be
+            used without permission.
+          </p>
+        </section>
 
-        <h3 className='font-semibold mb-2'>4. Limitation of Liability</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>We are not responsible for any errors, interruptions, or security breaches.</li>
-            <li className='ml-4'>We do not provide warranties regarding the accuracy of information on the website.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            4. Limitation of Liability
+          </h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>We are not responsible for any errors, interruptions, or security breaches.</li>
+            <li>We do not provide warranties regarding the accuracy of information on the website.</li>
+          </ul>
+        </section>
 
-        <h3 className='font-semibold mb-2'>5. Disclaimer</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>This website is a hobby or personal project by the developer and is not intended for actual use.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            5. Disclaimer
+          </h2>
+          <p>
+            This website is a hobby or personal project by the developer and is not intended for
+            actual commercial use.
+          </p>
+        </section>
 
-        <h3 className='font-semibold mb-2'>6. Image Ownership Disclaimer</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>All images featured on this website belong to their respective owners. If you believe an image is being used improperly, please contact us for resolution.</li>
-            <li>Images used from :
-                <a href="https://unsplash.com/" className='text-blue-500 ml-10' target='_blank'>Unsplash</a>
-                <a href="https://www.pexels.com/" className='text-blue-500 ml-10' target='_blank'>Pexels</a>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            6. Image Ownership Disclaimer
+          </h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>All images featured on this website belong to their respective owners. If you believe an image is being used improperly, please contact us for resolution.</li>
+            <li className="space-x-4">
+              <span>Images sourced from:</span>
+              <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">
+                Unsplash
+              </a>
+              <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4">
+                Pexels
+              </a>
             </li>
-        </ul>
+          </ul>
+        </section>
 
-        <h3 className='font-semibold mb-2'>7. Changes to Terms</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>We may update these Terms & Conditions from time to time. Continued use of the website signifies acceptance of the updated terms.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            7. Changes to Terms
+          </h2>
+          <p>
+            We may update these Terms &amp; Conditions from time to time. Continued use of the
+            website signifies acceptance of the updated terms.
+          </p>
+        </section>
 
-        <p>For any questions, contact us at lokesh21980@gmail.com.</p>
+        <p>
+          For any questions, contact us at{" "}
+          <a href="mailto:lokesh21980@gmail.com" className="text-foreground underline underline-offset-4">
+            lokesh21980@gmail.com
+          </a>
+          .
+        </p>
+      </Container>
     </div>
-  )
+  );
 }
 
-export default Terms
+export default Terms;

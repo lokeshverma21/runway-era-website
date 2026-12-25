@@ -1,49 +1,126 @@
-import { assets } from '@/assets'
-import NewsLetterBox from '@/components/NewsLetterBox'
-import Title from '@/components/Title'
-import React from 'react'
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { assets } from "@/assets";
+import Container from "@/components/layout/Container";
+import NewsLetterBox from "@/components/NewsLetterBox";
+import { FadeIn, ImageReveal, StaggerGroup, StaggerItem } from "@/components/animations";
+
+const PILLARS = [
+  {
+    index: "01",
+    title: "Curated Selection",
+    description:
+      "Each piece across men, women, and kids is selected to balance everyday comfort with clean, contemporary silhouettes.",
+  },
+  {
+    index: "02",
+    title: "Effortless Shopping",
+    description:
+      "Clear navigation, honest product details, and a straightforward bag and checkout experience from browse to order.",
+  },
+  {
+    index: "03",
+    title: "Customer Care",
+    description:
+      "Easy exchanges, a 7-day return policy, and direct support whenever you have a question about an order.",
+  },
+];
 
 function About() {
   return (
-    <div>
-      <div className='text-2xl text-center pt-8 border-t'>
-        <Title text1={'about'} text2={'us'}/>
+    <div className="border-t border-border bg-background">
+      {/* Editorial Intro */}
+      <div className="border-b border-border bg-surface py-14 sm:py-20">
+        <Container>
+          <FadeIn y={14} className="max-w-3xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">
+              About Runway Era
+            </p>
+            <h1 className="font-display mt-3 text-4xl sm:text-6xl leading-[1.08] text-foreground">
+              Where style meets simplicity.
+            </h1>
+            <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-foreground-muted">
+              At Runway Era, fashion isn&rsquo;t just about clothing&mdash;it&rsquo;s a statement,
+              an attitude, and a way of life. We bring together contemporary trends, timeless
+              essentials, and effortless shopping in one place.
+            </p>
+          </FadeIn>
+        </Container>
       </div>
 
-      <div className='my-10 flex flex-col md:flex-row gap-16'>
-        <img src={assets.pimg2} alt="" className='w-full md:max-w-[450px]' />
-        <div className='flex flex-col justify-center gap-6 md:w-2/4 text-gray-600'>
-          <p>At Runway Era, fashion isn’t just about clothing—it’s a statement, an attitude, and a way of life. Born from a passion for style and innovation, we set out to redefine how people shop for fashion online. Our goal is simple: to bring you the latest trends, timeless essentials, and effortless shopping, all in one place.</p>
-          <p>We meticulously curate a diverse collection of high-quality apparel, ensuring every piece reflects elegance, comfort, and individuality. From everyday wear to statement outfits, Runway Era connects you with styles that inspire confidence and self-expression.</p>
-          <p className='text-gray-800 font-bold'>Our Mission</p>
-          <p>At Runway Era, we believe in fashion without limits. Our mission is to offer a seamless, enjoyable shopping experience that brings convenience, quality, and trend-forward designs right to your doorstep. Step into the world of Runway Era—where style meets simplicity.</p>
+      {/* Editorial Split */}
+      <Container className="py-16 sm:py-24">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16 items-center">
+          <ImageReveal
+            src={assets.pimg}
+            alt="Runway Era studio denim look"
+            wrapperClassName="aspect-[4/5] w-full rounded-[2px] border border-border"
+            className="h-full w-full object-cover object-top"
+          />
+
+          <FadeIn scroll y={16} className="flex flex-col gap-6">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+              Our Mission
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl leading-snug text-foreground">
+              Everyday wear and statement pieces, without the clutter.
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-foreground-muted">
+              We aim to curate apparel that reflects elegance, comfort, and individuality—from
+              versatile daily staples to standout silhouettes designed to inspire confidence and
+              self-expression.
+            </p>
+            <p className="text-sm sm:text-base leading-relaxed text-foreground-muted">
+              Our goal is simple: offer a calm, enjoyable online shopping experience that connects
+              you with styles you want to reach for again and again.
+            </p>
+            <div className="pt-2">
+              <Link
+                to="/collection"
+                className="inline-flex items-center gap-2 rounded-[2px] border border-primary bg-primary px-7 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-neutral-800"
+              >
+                Explore Collection
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </FadeIn>
         </div>
-      </div>
+      </Container>
 
-      <div className='text-xl py-4'>
-        <Title text1={'Why'} text2={'Choose us'}/>
-      </div>
+      {/* Why Runway Era */}
+      <section className="border-y border-border bg-surface py-16 sm:py-20">
+        <Container>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+            Why Runway Era
+          </p>
+          <h2 className="font-display mt-2 mb-10 text-3xl sm:text-4xl text-foreground">
+            Focused on what matters.
+          </h2>
 
-      <div className='flex flex-col md:flex-row text-sm mb-20'>
-        <div className='border border-gray-400 px-10 md:px-16 py-8 md:py-20 flex flex-col gap-5'>
-          <b>Quality Assurance:</b>
-          <p className='text-gray-600'>We meticulously select and vet each product to ensure it meets our stringent quality standards.</p>
-        </div>
+          <StaggerGroup className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {PILLARS.map((pillar) => (
+              <StaggerItem
+                key={pillar.index}
+                className="rounded-[2px] border border-border bg-background p-7 sm:p-8"
+              >
+                <span className="text-[11px] font-medium tracking-[0.16em] text-accent">
+                  {pillar.index}
+                </span>
+                <h3 className="mt-3 text-base font-medium text-foreground">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-foreground-muted">
+                  {pillar.description}
+                </p>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </Container>
+      </section>
 
-        <div className='border border-gray-400 px-10 md:px-16 py-8 md:py-20 flex flex-col gap-5'>
-          <b>Convenience:</b>
-          <p className='text-gray-600'>With our user-friendly interface and hassle-free ordering process, shopping has never been easier.</p>
-        </div>
-
-        <div className='border border-gray-400 px-10 md:px-16 py-8 md:py-20 flex flex-col gap-5'>
-          <b>Exceptional Customer Service:</b>
-          <p className='text-gray-600'>Our team of dedicated professionals is here to assist you the way, ensuring your satisfaction is our top priority.</p>
-        </div>
-      </div>
-
-      <NewsLetterBox/>
+      <NewsLetterBox />
     </div>
-  )
+  );
 }
 
-export default About
+export default About;

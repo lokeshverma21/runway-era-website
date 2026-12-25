@@ -1,39 +1,52 @@
-import React, { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import Title from './Title';
-import ProductCard from './ProductCard';
+import { useMemo } from "react";
+import { useSelector } from "react-redux";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ProductCard from "@/components/products/ProductCard";
+import { isProductNew } from "@/utils/productUtils";
 
-function RelatedProduct({category, subCategory}) {
-    const { products, loading, error } = useSelector((state) => state.products || { products: [] });
+function RelatedProduct({ category, subCategory, currentProductId }) {
+  const products = useSelector((state) => state.products?.products || []);
 
-    const [related, setRelated] = useState([])
+  const related = useMemo(() => {
+    if (!Array.isArray(products) || products.length === 0) return [];
+    return products
+      .filter(
+        (item) =>
+          item.category === category &&
+          item.subCategory === subCategory &&
+          item._id !== currentProductId
+      )
+      .slice(0, 4);
+  }, [products, category, subCategory, currentProductId]);
 
-    useEffect(()=>{
-        if (products.length > 0 ) {
-            let productsCopy = products.slice();
+  if (related.length === 0) return null;
 
-            productsCopy = productsCopy.filter((item) => category === item.category)
-            productsCopy = productsCopy.filter((item) => subCategory === item.subCategory)
-
-            // console.log(productsCopy.slice(0,5))
-            setRelated(productsCopy.slice(0,5))
-        }
-    },[products])
   return (
-    <div className='my-24'>
-        <div className='text-center text-3xl py-2'>
-            <Title text1={'Related'} text2={'products'}/>
-        </div>
+    <section className="mt-20 border-t border-border pt-16">
+      <SectionHeading
+        as="h2"
+        text1="Related"
+        text2="Pieces"
+        variant="serif"
+        className="mb-8 text-2xl sm:text-3xl"
+      />
 
-        <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4'>
-            {
-                related.map((item,index) => (
-                    <ProductCard key={index} id={item._id} productName={item.name} price={item.price} productImage={item.image[0]}/>
-                ))
-            }
-        </div>
-    </div>
-  )
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+        {related.map((item) => (
+          <ProductCard
+            key={item._id}
+            id={item._id}
+            productName={item.name}
+            price={item.price}
+            productImage={item.image?.[0]}
+            category={item.category}
+            bestseller={Boolean(item.bestseller)}
+            isNew={isProductNew(item)}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }
 
-export default RelatedProduct
+export default RelatedProduct;

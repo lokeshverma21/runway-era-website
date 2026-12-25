@@ -10,6 +10,9 @@ const orderSchema = new Schema({
     items: [
         {
             productId: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+            name: { type: String },
+            price: { type: Number },
+            image: { type: String },
             size: { type: String, required: true },
             quantity: { type: Number, required: true }
         }

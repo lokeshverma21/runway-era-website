@@ -1,55 +1,99 @@
-import React from 'react'
+import Container from "@/components/layout/Container";
 
 function PrivacyPolicy() {
   return (
-    <div className='border-t'>
-        <h1 className='text-center font-bold text-3xl my-2'>Privacy Policy</h1>
-        <p className='my-2 text-center md:text-start'>Effective Date: 21 Feb 2025</p>
-        <h2 className='text-center my-10'>
-            <span className='font-medium'>RunwayEra</span> ("we," "our," "us") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website.
-        </h2>
+    <div className="border-t border-border bg-background">
+      <div className="border-b border-border bg-surface py-12 sm:py-16">
+        <Container size="narrow">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+            Legal
+          </p>
+          <h1 className="font-display mt-2 text-3xl sm:text-5xl text-foreground">
+            Privacy Policy
+          </h1>
+          <p className="mt-3 text-xs uppercase tracking-[0.1em] text-foreground-subtle">
+            Effective Date: 21 Feb 2025
+          </p>
+        </Container>
+      </div>
 
-        <h3 className='font-semibold mb-2'>1. Information We Collect</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>Personal Information: When you create an account or place an order, we may collect your name, email, shipping address, and phone number.</li>
-            <li className='ml-4'>Payment Information: While payments can be processed, no real transactions are required. Payment details (if entered) are managed by third-party providers (e.g., Stripe, Razorpay) and not stored on our servers.</li>
-            <li className='ml-4'>Cookies & Analytics: We may use cookies to enhance your browsing experience and track website performance.</li>
-        </ul>
+      <Container size="narrow" className="py-12 sm:py-16 text-sm sm:text-base leading-relaxed text-foreground-muted space-y-8">
+        <p>
+          <span className="font-medium text-foreground">RunwayEra</span> (&ldquo;we,&rdquo;
+          &ldquo;our,&rdquo; &ldquo;us&rdquo;) respects your privacy and is committed to protecting
+          your personal data. This Privacy Policy explains how we collect, use, and safeguard your
+          information when you visit our website.
+        </p>
 
-        <h3 className='font-semibold mb-2'>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            1. Information We Collect
+          </h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>Personal Information: When you create an account or place an order, we may collect your name, email, shipping address, and phone number.</li>
+            <li>Payment Information: Payment details (if entered) are managed by third-party providers (e.g., Stripe) and are not stored on our servers.</li>
+            <li>Cookies &amp; Analytics: We may use cookies to enhance your browsing experience and track website performance.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
             2. How We Use Your Information
-        </h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>To provide and manage your account.</li>
-            <li className='ml-4'>To process orders (even if payments are not required).</li>
-            <li className='ml-4'>To improve our website and customer experience.</li>
-            <li className='ml-4'>To send updates, promotions, or relevant offers (optional).</li>
-        </ul>
+          </h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>To provide and manage your account.</li>
+            <li>To process orders.</li>
+            <li>To improve our website and customer experience.</li>
+            <li>To send updates, promotions, or relevant offers (optional).</li>
+          </ul>
+        </section>
 
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            3. Data Security
+          </h2>
+          <p>
+            We implement standard security measures to protect your personal data. However, no
+            method of transmission or storage can guarantee absolute security.
+          </p>
+        </section>
 
-        <h3 className='font-semibold mb-2'>3. Data Security</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>We implement industry-standard security measures to protect your personal data. However, we cannot guarantee absolute security.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            4. Third-Party Services
+          </h2>
+          <p>
+            We may use third-party services (e.g., payment gateways, media hosting). These services
+            have their own privacy policies, and we encourage you to review them.
+          </p>
+        </section>
 
-        <h3 className='font-semibold mb-2'>4. Third-Party Services</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>
-            We may use third-party services (e.g., payment gateways, analytics tools). These services have their own privacy policies, and we encourage you to review them.
-            </li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            5. Your Rights
+          </h2>
+          <p>
+            You have the right to request access, correction, or deletion of your data. Contact us
+            at{" "}
+            <a href="mailto:lokesh21980@gmail.com" className="text-foreground underline underline-offset-4">
+              lokesh21980@gmail.com
+            </a>{" "}
+            for any privacy-related concerns.
+          </p>
+        </section>
 
-        <h3 className='font-semibold mb-2'>5. Your Rights</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>You have the right to request access, correction, or deletion of your data. Contact us at lokesh21980@gmail.com for any privacy-related concerns.</li>
-        </ul>
-
-        <h3 className='font-semibold mb-2'>6. Updates to This Policy</h3>
-        <ul className='mb-10 list-inside list-disc space-y-1'>
-            <li className='ml-4'>We may update this Privacy Policy periodically. Any changes will be posted here with an updated effective date.</li>
-        </ul>
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-foreground">
+            6. Updates to This Policy
+          </h2>
+          <p>
+            We may update this Privacy Policy periodically. Any changes will be posted here with an
+            updated effective date.
+          </p>
+        </section>
+      </Container>
     </div>
-  )
+  );
 }
 
-export default PrivacyPolicy
+export default PrivacyPolicy;

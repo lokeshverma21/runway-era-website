@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Typography */
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Bricolage Grotesque", "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand & Surfaces */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-inverse: var(--surface-inverse);
+
+  /* Ink / Foreground */
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-foreground-inverse: var(--foreground-inverse);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-inverse: var(--border-inverse);
+
+  /* Accents */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  /* Semantic Status */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  /* Radii (editorial, minimal) */
+  --radius-editorial-none: 0px;
+  --radius-editorial-xs: 2px;
+  --radius-editorial-sm: 4px;
+  --radius-editorial-md: 6px;
+
+  /* Shadows */
+  --shadow-editorial-card: 0 1px 2px rgba(20, 20, 20, 0.04);
+  --shadow-editorial-hover: 0 8px 24px -12px rgba(20, 20, 20, 0.14);
+  --shadow-editorial-modal: 0 24px 64px -20px rgba(20, 20, 20, 0.25);
+
+  /* Aceternity Spotlight Keyframe */
+  --animate-spotlight: spotlight 1.8s ease 0.2s 1 forwards;
+}
+
+:root {
+  --background: #ffffff;
+  --surface: #fafafa;
+  --surface-muted: #f4f4f1;
+  --surface-inverse: #141414;
+
+  --foreground: #141414;
+  --foreground-muted: #5c5c58;
+  --foreground-subtle: #787872;
+  --foreground-inverse: #fafafa;
+
+  --border: #e5e5df;
+  --border-strong: #1c1c1a;
+  --border-inverse: #2e2e2b;
+
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --accent: #8c6f4e;
+  --accent-soft: #f5f0e9;
+
+  --success: #2c6e49;
+  --warning: #9a6b24;
+  --danger: #a63434;
+  --info: #345878;
+
+  --ring: #141414;
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Refined react-toastify styling aligned with editorial tokens */
+.runway-toast-container .Toastify__toast {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-editorial-hover);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.runway-toast-container .Toastify__progress-bar {
+  background: var(--primary);
+}
