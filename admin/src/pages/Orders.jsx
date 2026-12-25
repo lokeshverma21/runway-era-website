@@ -1,544 +1,402 @@
-// import React, { useState, useEffect } from "react";
-// import { backendUrl, currency } from "../App.jsx";
-// import { useOutletContext } from "react-router-dom";
-// import axios from "axios";
-// import { toast } from "react-toastify";
-// import { assets } from "../assets/paths.js";
-// import Loader from "../components/Loader.jsx";
-
-// function Orders() {
-//   const [orders, setOrders] = useState([]);
-//   const [list, setList] = useState([]);
-//   const [loading, setLoading] = useState(true); // Loading state
-//   const { token } = useOutletContext();
-
-//   const fetchOrders = async () => {
-//     if (!token) return null;
-//     setLoading(true);
-//     try {
-//       const response = await axios.get(backendUrl + "/orders/list", {
-//         headers: { token },
-//       });
-//       setOrders(response.data.data);
-//     } catch (error) {
-//       console.log(error.message);
-//       toast.error(error.response?.data?.message || "Failed to fetch orders");
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   const fetchProductList = async () => {
-//     try {
-//       const response = await axios.get(backendUrl + "/products/list");
-//       if (response.data.success) {
-//         setList(response.data.data);
-//       } else {
-//         toast.error(response.data.message);
-//       }
-//     } catch (error) {
-//       console.log(error.message);
-//       toast.error(error.message);
-//     }
-//   };
-
-//   const updateStatusHandler = async (e, orderId) => {
-//     try {
-//       const response = await axios.post(
-//         backendUrl + "/orders/status",
-//         { orderId, status: e.target.value },
-//         {
-//           headers: { token },
-//         }
-//       );
-//       if (response.data.success) {
-//         toast.success(response.data.message);
-//         await fetchOrders();
-//       }
-//     } catch (error) {
-//       console.log(error.message);
-//       toast.error(error.response.data.message);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchOrders();
-//     fetchProductList();
-//   }, [token]);
-
-//   return (
-//     <div>
-//       <h3>Order Page</h3>
-//       {loading ? (
-//         <Loader/>
-//       ) : (
-//         <div>
-//           {orders.length > 0 ? (
-//             orders.map((order, index) => (
-//               <div
-//                 className="grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr] gap-3 items-start border-2 border-gray-200 p-5 md:p-8 my-3 md:my-4 text-xs sm:text-sm text-gray-700"
-//                 key={index}
-//               >
-//                 <img className="w-12" src={assets.itemIcon} alt="" />
-//                 <div>
-//                   {order.items.map((item, idx) => {
-//                     const product = list.find((p) => p._id === item.productId);
-//                     const price = product ? product.price : "N/A";
-//                     return (
-//                       <p key={idx} className="py-0.5">
-//                         {product?.name} x {item.quantity} <span>{item.size}</span> - {currency}{price}
-//                       </p>
-//                     );
-//                   })}
-//                   <p className="font-medium py-1">{order.address.firstName + " " + order.address.lastName}</p>
-//                   <div>
-//                     <p>{order.address.street + ","}</p>
-//                     <p>
-//                       {order.address.city + ", " + order.address.state + ", " + order.address.country + ", " + order.address.zipcode}
-//                     </p>
-//                     <p>{order.address.phone}</p>
-//                   </div>
-//                 </div>
-//                 <div>
-//                   <p className="text-sm sm:text-[15px]">Items: {order.items.length}</p>
-//                   <p className="mt-3">Method: {order.paymentMethod}</p>
-//                   <p>Payment: {order.payment.status ? "Done" : "Pending"}</p>
-//                   <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
-//                 </div>
-//                 <p className="text-sm sm:text-[15px]">{currency}{order.amount}</p>
-//                 <select onChange={(e) => updateStatusHandler(e, order._id)} value={order.status} className="bg-white p-2 cursor-pointer font-semibold">
-//                   <option value="Order Placed">Order Placed</option>
-//                   <option value="Shipped">Shipped</option>
-//                   <option value="Delivered">Delivered</option>
-//                   <option value="Cancelled">Cancelled</option>
-//                 </select>
-//               </div>
-//             ))
-//           ) : (
-//             <p>No orders found</p>
-//           )}
-//         </div>
-//       )}
-//     </div>
-//   );
-// }
-
-// export default Orders;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import React, { useState, useEffect } from "react";
-// import { backendUrl, currency } from "../App.jsx";
-// import { useOutletContext } from "react-router-dom";
-// import axios from "axios";
-// import { toast } from "react-toastify";
-// import { assets } from "../assets/paths.js";
-// import Loader from "../components/Loader.jsx";
-// import { Package, User, MapPin, CreditCard, Calendar, CheckCircle, Clock, ChevronDown } from "lucide-react";
-
-// function Orders() {
-//   const [orders, setOrders] = useState([]);
-//   const [list, setList] = useState([]);
-//   const [loading, setLoading] = useState(true); // Loading state
-//   const { token } = useOutletContext();
-
-//   const fetchOrders = async () => {
-//     if (!token) return null;
-//     setLoading(true);
-//     try {
-//       const response = await axios.get(backendUrl + "/orders/list", {
-//         headers: { token },
-//       });
-//       setOrders(response.data.data);
-//     } catch (error) {
-//       console.log(error.message);
-//       toast.error(error.response?.data?.message || "Failed to fetch orders");
-//     } finally {
-//       setLoading(false);
-//     }
-//   };
-
-//   const fetchProductList = async () => {
-//     try {
-//       const response = await axios.get(backendUrl + "/products/list");
-//       if (response.data.success) {
-//         setList(response.data.data);
-//       } else {
-//         toast.error(response.data.message);
-//       }
-//     } catch (error) {
-//       console.log(error.message);
-//       toast.error(error.message);
-//     }
-//   };
-
-//   const updateStatusHandler = async (e, orderId) => {
-//     try {
-//       const response = await axios.post(
-//         backendUrl + "/orders/status",
-//         { orderId, status: e.target.value },
-//         {
-//           headers: { token },
-//         }
-//       );
-//       if (response.data.success) {
-//         toast.success(response.data.message);
-//         await fetchOrders();
-//       }
-//     } catch (error) {
-//       console.log(error.message);
-//       toast.error(error.response?.data?.message);
-//     }
-//   };
-
-//   useEffect(() => {
-//     fetchOrders();
-//     fetchProductList();
-//   }, [token]);
-
-//   const StatusBadge = ({ status }) => {
-//     const baseClasses = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold";
-//     const statusStyles = {
-//       "Order Placed": "bg-blue-100 text-blue-800",
-//       Shipped: "bg-yellow-100 text-yellow-800",
-//       Delivered: "bg-green-100 text-green-800",
-//       Cancelled: "bg-red-100 text-red-800",
-//     };
-//     return <span className={`${baseClasses} ${statusStyles[status]}`}>{status}</span>;
-//   };
-
-//   return (
-//     <div className="min-h-screen bg-white text-gray-900">
-//       <main className="max-w-7xl mx-auto p-6">
-//         <h3 className="text-2xl font-semibold mb-6 border-b border-black pb-2">Order Page</h3>
-//         {loading ? (
-//           <div className="flex justify-center items-center h-48">
-//             <Loader />
-//           </div>
-//         ) : (
-//           <div className="space-y-6">
-//             {orders.length > 0 ? (
-//               orders.map((order, index) => (
-//                 <div
-//                   key={index}
-//                   className="border border-black rounded-md p-5 shadow-sm hover:shadow-md transition-shadow bg-white"
-//                 >
-//                   <div className="grid grid-cols-1 sm:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr] gap-4 items-start text-sm text-gray-800">
-//                     <div className="flex justify-center">
-//                       <img className="w-12" src={assets.itemIcon} alt="Item Icon" />
-//                     </div>
-//                     <div>
-//                       {order.items.map((item, idx) => {
-//                         const product = list.find((p) => p._id === item.productId);
-//                         const price = product ? product.price : "N/A";
-//                         return (
-//                           <p key={idx} className="py-1">
-//                             <span className="font-medium">{product?.name || "Unknown Product"}</span> x {item.quantity}{" "}
-//                             <span className="italic text-gray-500">{item.size}</span> - {currency}{price}
-//                           </p>
-//                         );
-//                       })}
-//                       <p className="font-semibold mt-3">
-//                         {order.address.firstName} {order.address.lastName}
-//                       </p>
-//                       <div className="text-gray-600 text-xs mt-1">
-//                         <p>{order.address.street},</p>
-//                         <p>
-//                           {order.address.city}, {order.address.state}, {order.address.country}, {order.address.zipcode}
-//                         </p>
-//                         <p>{order.address.phone}</p>
-//                       </div>
-//                     </div>
-//                     <div className="text-center">
-//                       <p className="text-sm">Items: {order.items.length}</p>
-//                       <p className="mt-2">Method: {order.paymentMethod}</p>
-//                       <p>Payment: {order.payment.status ? (
-//                         <span className="text-green-600 font-semibold">Done</span>
-//                       ) : (
-//                         <span className="text-red-600 font-semibold">Pending</span>
-//                       )}</p>
-//                       <p>Date: {new Date(order.createdAt).toLocaleDateString()}</p>
-//                     </div>
-//                     <p className="text-center font-semibold text-lg">
-//                       {currency}{order.amount}
-//                     </p>
-//                     <div className="flex flex-col items-center">
-//                       <select
-//                         onChange={(e) => updateStatusHandler(e, order._id)}
-//                         value={order.status}
-//                         className="bg-white border border-black rounded-md p-2 cursor-pointer font-semibold text-sm w-full max-w-[150px]"
-//                       >
-//                         <option value="Order Placed">Order Placed</option>
-//                         <option value="Shipped">Shipped</option>
-//                         <option value="Delivered">Delivered</option>
-//                         <option value="Cancelled">Cancelled</option>
-//                       </select>
-//                       <StatusBadge status={order.status} />
-//                     </div>
-//                   </div>
-//                 </div>
-//               ))
-//             ) : (
-//               <p className="text-center text-gray-600">No orders found</p>
-//             )}
-//           </div>
-//         )}
-//       </main>
-//     </div>
-//   );
-// }
-
-// export default Orders;
-
-
-
-
-
-
-
-
-
-
-
-
-import { useState, useEffect } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { PackageCheck, RefreshCw, Search, X } from "lucide-react";
 import { backendUrl, currency } from "../App";
-import { useOutletContext } from "react-router-dom";
-import { PackageCheck } from "lucide-react";
+import Loader from "../components/Loader";
+import Pagination from "../components/ui/Pagination";
+import StatusBadge from "../components/ui/StatusBadge";
 
-// --- Loader Component ---
-const Loader = () => (
-  <div className="flex justify-center items-center py-10">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
-  </div>
-);
+const STATUS_TABS = ["All", "Order Placed", "Shipped", "Delivered", "Cancelled"];
 
-const Orders = () => {
+const OrderCard = memo(function OrderCard({ order, onStatusChange, updating }) {
+  const isPaid = order.payment === true || order.payment?.status === true;
+  const shortId = `#${order._id?.toString().slice(-6).toUpperCase()}`;
+  const totalUnits = order.items.reduce((sum, i) => sum + (i.quantity || 0), 0);
+
+  return (
+    <article className="overflow-hidden rounded-[2px] border border-border bg-background transition-colors hover:border-border-strong/50">
+      {/* Header Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
+          <span className="font-display font-bold tracking-wide text-foreground">{shortId}</span>
+          <span className="text-foreground-subtle">
+            {new Date(order.createdAt).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            })}
+          </span>
+          <span className="text-foreground-muted">
+            {totalUnits} {totalUnits === 1 ? "unit" : "units"}
+          </span>
+          <span className="text-foreground-muted">{order.paymentMethod}</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge label={isPaid ? "Paid" : "Pending"} />
+          <StatusBadge label={order.status} />
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-[1.6fr_1fr_auto] lg:items-start">
+        {/* Items */}
+        <div className="flex gap-3.5">
+          <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-border bg-surface text-foreground sm:flex">
+            <PackageCheck className="h-4 w-4" strokeWidth={1.6} />
+          </div>
+          <div className="min-w-0 flex-1 space-y-1.5">
+            {order.items.map((item, idx) => {
+              const populated =
+                typeof item.productId === "object" && item.productId !== null
+                  ? item.productId
+                  : null;
+              const name = item.name || populated?.name || "Unknown Product";
+              const price = item.price ?? populated?.price;
+              return (
+                <p key={item._id || idx} className="text-sm text-foreground">
+                  <span className="font-medium">{name}</span>{" "}
+                  <span className="text-foreground-muted">
+                    &times; {item.quantity}
+                    {item.size ? ` (${item.size})` : ""}
+                  </span>
+                  {price != null && (
+                    <span className="ml-2 text-xs text-foreground-subtle">
+                      {currency}
+                      {Number(price).toFixed(2)}
+                    </span>
+                  )}
+                </p>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Customer Address */}
+        <div className="text-xs leading-relaxed text-foreground-muted">
+          <p className="font-semibold text-foreground">
+            {order.address?.firstName} {order.address?.lastName}
+          </p>
+          <p>{order.address?.street}</p>
+          <p>
+            {order.address?.city}, {order.address?.state} {order.address?.zipcode},{" "}
+            {order.address?.country}
+          </p>
+          <p className="mt-1 text-foreground-subtle">
+            {order.address?.phone}
+            {order.address?.email ? ` · ${order.address.email}` : ""}
+          </p>
+        </div>
+
+        {/* Total & Status Selector */}
+        <div className="flex flex-row items-center justify-between gap-4 border-t border-border pt-3 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
+          <p className="font-display text-xl font-bold text-foreground">
+            {currency}
+            {Number(order.amount || 0).toFixed(2)}
+          </p>
+          <select
+            value={order.status}
+            disabled={updating}
+            aria-label={`Update status for order ${shortId}`}
+            onChange={(e) => onStatusChange(order._id, e.target.value)}
+            className="rounded-[2px] border border-border-strong bg-background px-3 py-2 text-xs font-medium text-foreground cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground"
+          >
+            <option value="Order Placed">Order Placed</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+    </article>
+  );
+});
+
+function Orders() {
   const { token } = useOutletContext();
-  const [orders, setOrders] = useState([]);
-  const [productList, setProductList] = useState([]);
-  const [loading, setLoading] = useState(true);
 
-  // ✅ Fetch Orders
-  const fetchOrders = async () => {
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [updatingId, setUpdatingId] = useState(null);
+
+  const [searchInput, setSearchInput] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [paymentFilter, setPaymentFilter] = useState("All");
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(8);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(searchInput.trim().toLowerCase());
+      setCurrentPage(1);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+
+  const fetchOrders = useCallback(async () => {
     if (!token) {
       toast.error("Authentication token missing");
+      setLoading(false);
       return;
     }
+
+    setLoading(true);
     try {
       const response = await axios.get(`${backendUrl}/orders/list`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (response.data.success) {
-        setOrders(response.data.data || []);
+        setOrders(Array.isArray(response.data.data) ? response.data.data : []);
       } else {
         toast.error(response.data.message || "Failed to fetch orders");
       }
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to fetch orders");
-    }
-  };
-
-  // ✅ Fetch Product List
-  const fetchProductList = async () => {
-    try {
-      const response = await axios.get(`${backendUrl}/products/list`);
-      if (response.data.success) {
-        setProductList(response.data.data || []);
-      } else {
-        toast.error(response.data.message || "Failed to fetch product list");
-      }
-    } catch (error) {
-      toast.error(error.message || "Failed to fetch product list");
-    }
-  };
-
-  // ✅ Update Order Status
-  const updateStatusHandler = async (e, orderId) => {
-    const newStatus = e.target.value;
-    try {
-      const response = await axios.post(
-        `${backendUrl}/orders/status`,
-        { orderId, status: newStatus },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      if (response.data.success) {
-        toast.success(response.data.message);
-        await fetchOrders();
-      } else {
-        toast.error(response.data.message || "Failed to update order status");
-      }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message || "Failed to update order status"
-      );
-    }
-  };
-
-  // ✅ Initial Fetch
-  useEffect(() => {
-    const fetchAll = async () => {
-      setLoading(true);
-      await Promise.all([fetchOrders(), fetchProductList()]);
+    } finally {
       setLoading(false);
-    };
-    fetchAll();
+    }
   }, [token]);
 
+  useEffect(() => {
+    fetchOrders();
+  }, [fetchOrders]);
+
+  const handleStatusChange = useCallback(
+    async (orderId, newStatus) => {
+      setUpdatingId(orderId);
+      try {
+        const response = await axios.post(
+          `${backendUrl}/orders/status`,
+          { orderId, status: newStatus },
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        if (response.data.success) {
+          toast.success(response.data.message);
+          // Targeted local update avoids re-fetching all orders on every change
+          setOrders((prev) =>
+            prev.map((order) =>
+              order._id === orderId ? { ...order, status: newStatus } : order
+            )
+          );
+        } else {
+          toast.error(response.data.message || "Failed to update order status");
+        }
+      } catch (error) {
+        toast.error(error.response?.data?.message || "Failed to update order status");
+      } finally {
+        setUpdatingId(null);
+      }
+    },
+    [token]
+  );
+
+  const filteredOrders = useMemo(() => {
+    let result = orders;
+
+    if (statusFilter !== "All") {
+      result = result.filter((o) => o.status === statusFilter);
+    }
+
+    if (paymentFilter !== "All") {
+      result = result.filter((o) => {
+        const paid = o.payment === true || o.payment?.status === true;
+        return paymentFilter === "Paid" ? paid : !paid;
+      });
+    }
+
+    if (debouncedQuery) {
+      result = result.filter((o) => {
+        const id = o._id?.toLowerCase() || "";
+        const customer = `${o.address?.firstName || ""} ${o.address?.lastName || ""}`.toLowerCase();
+        const email = o.address?.email?.toLowerCase() || "";
+        const phone = String(o.address?.phone || "").toLowerCase();
+        const itemMatch = o.items.some((item) => {
+          const populated = typeof item.productId === "object" ? item.productId : null;
+          const name = (item.name || populated?.name || "").toLowerCase();
+          return name.includes(debouncedQuery);
+        });
+        return (
+          id.includes(debouncedQuery) ||
+          customer.includes(debouncedQuery) ||
+          email.includes(debouncedQuery) ||
+          phone.includes(debouncedQuery) ||
+          itemMatch
+        );
+      });
+    }
+
+    return result;
+  }, [orders, statusFilter, paymentFilter, debouncedQuery]);
+
+  const statusCounts = useMemo(() => {
+    const counts = { All: orders.length };
+    orders.forEach((o) => {
+      counts[o.status] = (counts[o.status] || 0) + 1;
+    });
+    return counts;
+  }, [orders]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredOrders.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedOrders = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filteredOrders.slice(start, start + pageSize);
+  }, [filteredOrders, safePage, pageSize]);
+
+  const resetFilters = () => {
+    setSearchInput("");
+    setDebouncedQuery("");
+    setStatusFilter("All");
+    setPaymentFilter("All");
+    setCurrentPage(1);
+  };
 
   return (
-    <div className="min-h-screen">
-      <div className="mb-4">
-          <h1 className="text-2xl font-light text-gray-900 mb-2">All Orders</h1>
-          <div className="h-px bg-gray-900 w-24"></div>
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+            Fulfillment
+          </p>
+          <h1 className="font-display mt-1 text-3xl sm:text-4xl font-bold text-foreground">
+            Orders
+          </h1>
+          <p className="mt-1 text-sm text-foreground-muted">
+            {orders.length} total {orders.length === 1 ? "order" : "orders"}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={fetchOrders}
+          disabled={loading}
+          className="inline-flex w-fit items-center gap-2 rounded-[2px] border border-border-strong bg-background px-4 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground hover:bg-primary hover:text-primary-foreground disabled:opacity-50 cursor-pointer"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+          Refresh
+        </button>
       </div>
 
-      {loading ? (
-        <Loader />
-      ) : (
-        <div className="space-y-6">
-          {orders.length > 0 ? (
-            orders.map((order) => (
-              <div
-                className="bg-white border border-gray-800/60 shadow-sm p-4 sm:p-6 grid grid-cols-1 md:grid-cols-[0.5fr_2fr_1fr] lg:grid-cols-[0.5fr_2fr_1fr_1fr_1fr] gap-4 items-start text-sm text-gray-700"
-                key={order._id}
-              >
-                {/* --- Order Icon --- */}
-                <div className="flex items-center justify-center md:justify-start">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-12 h-12 flex items-center justify-center text-gray-400 text-xs">
-                    <PackageCheck />
-                  </div>
-                </div>
+      {/* Status Tabs */}
+      <div className="flex flex-wrap gap-2">
+        {STATUS_TABS.map((status) => {
+          const active = statusFilter === status;
+          const count = statusCounts[status] || 0;
+          return (
+            <button
+              key={status}
+              type="button"
+              onClick={() => {
+                setStatusFilter(status);
+                setCurrentPage(1);
+              }}
+              className={`inline-flex items-center gap-2 rounded-[2px] border px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                active
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-background text-foreground-muted hover:border-border-strong hover:text-foreground"
+              }`}
+            >
+              <span>{status}</span>
+              <span className={`text-[10px] ${active ? "text-neutral-300" : "text-foreground-subtle"}`}>
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-                {/* --- Product & Address Info --- */}
-                <div>
-                  <p className="font-semibold text-gray-800 mb-2">Items:</p>
-                  {order.items.map((item, idx) => {
-                    const populatedProduct =
-                      typeof item.productId === "object" && item.productId !== null
-                        ? item.productId
-                        : null;
-                    const lookupId = populatedProduct
-                      ? populatedProduct._id
-                      : item.productId;
-                    const product = productList.find(
-                      (p) => p._id === lookupId
-                    );
-                    const itemName =
-                      item.name ||
-                      populatedProduct?.name ||
-                      product?.name ||
-                      "Unknown Product";
-                    const price =
-                      item.price ??
-                      populatedProduct?.price ??
-                      product?.price ??
-                      "N/A";
-                    return (
-                      <p key={item._id || idx} className="py-0.5 text-gray-600">
-                        <span className="font-medium">{itemName}</span>{" "}
-                        x {item.quantity}{" "}
-                        {item.size && (
-                          <span className="text-xs">({item.size})</span>
-                        )}{" "}
-                        - {currency}
-                        {price}
-                      </p>
-                    );
-                  })}
-
-                  <p className="font-semibold text-gray-800 mt-4 mb-1">
-                    Customer Address:
-                  </p>
-                  <p className="font-medium text-gray-800">
-                    {order.address.firstName + " " + order.address.lastName}
-                  </p>
-                  <div className="text-gray-600 leading-relaxed">
-                    <p>{order.address.street},</p>
-                    <p>
-                      {order.address.city}, {order.address.state},{" "}
-                      {order.address.country}, {order.address.zipcode}
-                    </p>
-                    <p>Phone: {order.address.phone}</p>
-                  </div>
-                </div>
-
-                {/* --- Order Summary --- */}
-                <div className="space-y-1">
-                  <p>
-                    <span className="font-medium">Total Items:</span>{" "}
-                    {order.items.reduce((sum, item) => sum + (item.quantity || 0), 0)}
-                  </p>
-                  <p>
-                    <span className="font-medium">Method:</span>{" "}
-                    {order.paymentMethod}
-                  </p>
-                  <p>
-                    <span className="font-medium">Payment:</span>{" "}
-                    <span
-                      className={
-                        order.payment === true || order.payment?.status === true
-                          ? "text-green-600"
-                          : "text-red-600"
-                      }
-                    >
-                      {order.payment === true || order.payment?.status === true
-                        ? "Done"
-                        : "Pending"}
-                    </span>
-                  </p>
-                  <p>
-                    <span className="font-medium">Date:</span>{" "}
-                    {new Date(order.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-
-                {/* --- Total Amount --- */}
-                <div className="flex items-center justify-start lg:justify-center">
-                  <p className="text-lg font-bold text-gray-900">
-                    {currency}
-                    {order.amount.toFixed(2)}
-                  </p>
-                </div>
-
-                {/* --- Status Dropdown --- */}
-                <div className="flex items-center justify-start lg:justify-end">
-                  <select
-                    onChange={(e) => updateStatusHandler(e, order._id)}
-                    value={order.status}
-                    className="block w-full max-w-[180px] px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm bg-white text-gray-700 cursor-pointer"
-                  >
-                    <option value="Order Placed">Order Placed</option>
-                    <option value="Shipped">Shipped</option>
-                    <option value="Delivered">Delivered</option>
-                    <option value="Cancelled">Cancelled</option>
-                  </select>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="text-center text-gray-600 text-lg mt-10">
-              No orders found.
-            </p>
+      {/* Search & Payment Filter */}
+      <div className="flex flex-col gap-3 rounded-[2px] border border-border bg-background p-4 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
+          <input
+            type="search"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Search by order ID, customer, email, phone, or item..."
+            aria-label="Search orders"
+            className="w-full rounded-[2px] border border-border bg-surface py-2 pr-8 pl-9 text-sm text-foreground placeholder:text-foreground-subtle focus-visible:border-border-strong focus-visible:bg-background focus-visible:outline-none"
+          />
+          {searchInput && (
+            <button
+              type="button"
+              onClick={() => setSearchInput("")}
+              aria-label="Clear search"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 text-foreground-subtle hover:text-foreground cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
           )}
+        </div>
+
+        <select
+          value={paymentFilter}
+          onChange={(e) => {
+            setPaymentFilter(e.target.value);
+            setCurrentPage(1);
+          }}
+          aria-label="Filter by payment status"
+          className="rounded-[2px] border border-border bg-background px-3 py-2 text-xs text-foreground cursor-pointer focus-visible:border-border-strong focus-visible:outline-none"
+        >
+          <option value="All">All Payments</option>
+          <option value="Paid">Paid</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+      {/* Orders List + Pagination */}
+      {loading ? (
+        <Loader label="Loading orders" />
+      ) : filteredOrders.length === 0 ? (
+        <div className="rounded-[2px] border border-border bg-background px-6 py-16 text-center">
+          <p className="font-display text-xl font-bold text-foreground">No orders found</p>
+          <p className="mt-1.5 text-sm text-foreground-muted">
+            Adjust your filters or search query to view matching orders.
+          </p>
+          {(statusFilter !== "All" || paymentFilter !== "All" || debouncedQuery) && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-4 rounded-[2px] border border-border-strong px-4 py-2 text-xs uppercase tracking-[0.1em] text-foreground hover:bg-primary hover:text-primary-foreground cursor-pointer"
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {paginatedOrders.map((order) => (
+            <OrderCard
+              key={order._id}
+              order={order}
+              onStatusChange={handleStatusChange}
+              updating={updatingId === order._id}
+            />
+          ))}
+
+          <div className="overflow-hidden rounded-[2px] border border-border">
+            <Pagination
+              currentPage={safePage}
+              totalItems={filteredOrders.length}
+              pageSize={pageSize}
+              onPageChange={setCurrentPage}
+              onPageSizeChange={(size) => {
+                setPageSize(size);
+                setCurrentPage(1);
+              }}
+              pageSizeOptions={[8, 16, 32]}
+            />
+          </div>
         </div>
       )}
     </div>
   );
-};
+}
 
 export default Orders;
